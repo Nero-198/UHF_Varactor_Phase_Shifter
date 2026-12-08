@@ -1,0 +1,58 @@
+** Drc report for UHF_Varactor_Phase_Shifter.kicad_pcb **
+** Created on 2026-12-09T01:47:36 **
+** Report includes: Errors **
+
+** Found 10 DRC violations **
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.1000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(140.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(138.1000 mm, 110.0000 mm): Pad 1 [RFOUT] of J2 on F.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(140.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(137.9000 mm, 112.8250 mm): Pad 2 [GND] of J2 on F.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(140.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(137.9000 mm, 112.8250 mm): Pad 2 [GND] of J2 on B.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(140.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(137.9000 mm, 107.1750 mm): Pad 2 [GND] of J2 on F.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(140.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(137.9000 mm, 107.1750 mm): Pad 2 [GND] of J2 on B.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.1000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(100.0000 mm, 138.0000 mm): Segment on Edge.Cuts
+    @(101.9000 mm, 110.0000 mm): Pad 1 [RFIN] of J1 on F.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(100.0000 mm, 138.0000 mm): Segment on Edge.Cuts
+    @(102.1000 mm, 107.1750 mm): Pad 2 [GND] of J1 on F.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(100.0000 mm, 138.0000 mm): Segment on Edge.Cuts
+    @(102.1000 mm, 107.1750 mm): Pad 2 [GND] of J1 on B.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(100.0000 mm, 138.0000 mm): Segment on Edge.Cuts
+    @(102.1000 mm, 112.8250 mm): Pad 2 [GND] of J1 on F.Cu
+[copper_edge_clearance]: 基板端クリアランス違反 (基板の設定の基板端の制約 クリアランス 0.3000 mm; 現状 0.0000 mm)
+    Rule: 基板の設定の基板端の制約; error
+    @(100.0000 mm, 138.0000 mm): Segment on Edge.Cuts
+    @(102.1000 mm, 112.8250 mm): Pad 2 [GND] of J1 on B.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
