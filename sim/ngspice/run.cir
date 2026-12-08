@@ -1,0 +1,12 @@
+.include rtps.cir
+.control
+set wr_singlescale
+set wr_vecnames
+foreach v 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 7 8 9 10 11 12 13
+  alterparam vb = $v
+  reset
+  sp lin 81 460e6 720e6 0
+  wrdata sp_$v S_1_1 S_2_1 S_2_2
+end
+.endc
+.end

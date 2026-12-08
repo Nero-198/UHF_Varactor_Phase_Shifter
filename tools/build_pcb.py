@@ -59,8 +59,9 @@ def via(x,y,netname="GND",d=0.6,drill=0.3):
     v=pcbnew.PCB_VIA(board); v.SetPosition(VECTOR2I(FromMM(x),FromMM(y)))
     v.SetWidth(FromMM(d)); v.SetDrill(FromMM(drill)); v.SetNet(net(netname)); v.SetLocked(True); board.Add(v)
 
-W50=0.18   # 50 ohm microstrip on 0.0994mm prepreg (same as PE44820B-X board)
-WN=0.3     # inside lumped hybrid (electrically tiny)
+W50=0.32   # 50 ohm grounded coplanar (GCPW): w 0.32 / gap 0.15 on JLC04161H-7628 (7628 prepreg 0.2104 mm, er 4.4)
+GAP=0.15
+WN=0.3     # inside lumped hybrid (electrically tiny; ~52 ohm GCPW with the same 0.15 gap)
 Y0=design.Y0
 # ---- RF routing ----
 track([padpos("J1","1"),padpos("C1","1")],"RFIN",W50)
@@ -149,7 +150,7 @@ def rect_poly(xa,ya,xb,yb):
 for i,layer in enumerate((pcbnew.F_Cu,pcbnew.In1_Cu,pcbnew.In2_Cu,pcbnew.B_Cu)):
     z=pcbnew.ZONE(board); z.SetLayer(layer); z.SetNet(net("GND"))
     z.AddPolygon(rect_poly(x0+0.2,y0+0.2,x1-0.2,y1-0.2))
-    z.SetLocalClearance(FromMM(0.3 if layer==pcbnew.F_Cu else 0.25)); z.SetMinThickness(FromMM(0.2))
+    z.SetLocalClearance(FromMM(GAP if layer==pcbnew.F_Cu else 0.25)); z.SetMinThickness(FromMM(0.2))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if layer!=pcbnew.F_Cu else pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetThermalReliefGap(FromMM(0.3)); z.SetThermalReliefSpokeWidth(FromMM(0.3))
     z.SetAssignedPriority(0); z.SetZoneName(f"GND_{i}")
@@ -163,14 +164,14 @@ for ref in ("J1","J2"):
     z.AddPolygon(rect_poly(ToMM(bb.GetLeft())-0.3,ToMM(bb.GetTop())-0.3,ToMM(bb.GetRight())+0.3,ToMM(bb.GetBottom())+0.3))
     board.Add(z)
 
-# In1 GND cut-out under the lumped hybrids + varactor loads: removes ~2 pF/node of pad
-# capacitance to the 0.1 mm-away In1 plane (reference becomes In2, 1.36 mm away).
+# In1 GND cut-out under the lumped hybrids + varactor loads: removes ~1 pF/node of pad
+# capacitance to the 0.21 mm-away In1 plane (reference becomes In2, ~1.3 mm away).
 z=pcbnew.ZONE(board); z.SetIsRuleArea(True); z.SetDoNotAllowCopperPour(True)
 z.SetDoNotAllowTracks(False); z.SetDoNotAllowVias(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
 z.SetLayer(pcbnew.In1_Cu); z.AddPolygon(rect_poly(109.4,109.0,130.6,122.3)); z.SetZoneName("HYBRID_CUTOUT_In1"); board.Add(z)
 # netclass for bias tracks
 ds.m_NetSettings.m_DefaultNetClass.SetTrackWidth(FromMM(0.3))
-ds.m_NetSettings.m_DefaultNetClass.SetClearance(FromMM(0.2))
+ds.m_NetSettings.m_DefaultNetClass.SetClearance(FromMM(0.15))   # = GCPW gap (zone clearance follows the max of zone/netclass)
 ds.m_NetSettings.m_DefaultNetClass.SetViaDiameter(FromMM(0.6))
 ds.m_NetSettings.m_DefaultNetClass.SetViaDrill(FromMM(0.3))
 

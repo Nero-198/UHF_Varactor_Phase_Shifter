@@ -1,0 +1,26 @@
+* Bias driver channel A: CTRL step 0->3.3V, RC filter, LM358 (behavioral: A0=1e5, GBW 1MHz, slew via limiting), gain 4
+VB vb 0 15
+VCTRL ctrl 0 pulse(0 3.3 1m 1u 1u 1 2)
+R4 ctrl 0 100k
+R3 ctrl inp 10k
+C12 inp 0 1u
+* op-amp: single pole, output clamped 0.005..VB-1.5
+Ein int 0 inp inn 1e5
+Rp int intf 1k
+Cp intf 0 15.9u
+Eout outr 0 value={min(max(v(intf),0.005),13.5)}
+Ro outr outa 50
+R5 outa inn 30k
+R6 inn 0 10k
+R7 outa bias 1k
+C13 bias 0 100n
+R1 bias kv 10k
+* varactor + RF node capacitance seen from bias side (~ 2x(9.6p) + hybrid caps 4x13p, incl. DC blocks)
+Cload kv 0 80p
+.tran 10u 250m
+.control
+set wr_singlescale
+run
+wrdata step.txt v(ctrl) v(inp) v(outa) v(kv)
+.endc
+.end

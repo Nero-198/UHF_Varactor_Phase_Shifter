@@ -1,6 +1,54 @@
 {
-  "meta": { "filename": "UHF_Varactor_Phase_Shifter.kicad_pro", "version": 1 },
-  "board": { "design_settings": { "rules": { "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.3, "min_copper_edge_clearance": 0.3 } } },
-  "net_settings": { "classes": [ { "name": "Default", "clearance": 0.2, "track_width": 0.3, "via_diameter": 0.6, "via_drill": 0.3 } ], "meta": { "version": 3 } },
-  "sheets": [ [ "cf1dcf0c-969f-4e0c-9881-e3a1cd5bea9a", "Root" ] ]
+  "meta": {
+    "filename": "UHF_Varactor_Phase_Shifter.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_copper_edge_clearance": 0.3
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.3,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "RF50",
+        "clearance": 0.15,
+        "track_width": 0.32,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "RF50",
+        "pattern": "RFIN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RFOUT"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "cf1dcf0c-969f-4e0c-9881-e3a1cd5bea9a",
+      "Root"
+    ]
+  ]
 }
