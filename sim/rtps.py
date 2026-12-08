@@ -51,18 +51,22 @@ class Circuit:
 
 def add_stage(c, pfx, nin, nout, v, p):
     """one RTPS stage between nodes nin and nout (DC-blocked externally).
-    p: dict of component values"""
+    p: dict of component values. Optional p['tol'] = {name: multiplier} applies an
+    independent tolerance to each physical part (names: <pfx>L35AB, L35CD, L50AD, L50BC,
+    CshA..CshD, LsB, LsC, VarB, VarC)."""
     A,B,C_,D = pfx+'A',pfx+'B',pfx+'C',pfx+'D'
-    c.L(nin and A or A, B, p['L35'], Q=p['QL'])
-    c.L(C_, D, p['L35'], Q=p['QL'])
-    c.L(A, D, p['L50'], Q=p['QL'])
-    c.L(B, C_, p['L50'], Q=p['QL'])
-    for nd in (A,B,C_,D):
-        c.C(nd,'0',p['Csh'])
+    t=p.get('tol',{}); m=lambda k: t.get(pfx+k,1.0)
+    c.L(A, B, p['L35']*m('L35AB'), Q=p['QL'])
+    c.L(C_, D, p['L35']*m('L35CD'), Q=p['QL'])
+    c.L(A, D, p['L50']*m('L50AD'), Q=p['QL'])
+    c.L(B, C_, p['L50']*m('L50BC'), Q=p['QL'])
+    for nd,k in ((A,'A'),(B,'B'),(C_,'C'),(D,'D')):
+        c.C(nd,'0',p['Csh']*m('Csh'+k))
         c.C(nd,'0',p['Cpad'],esr=1e-3,esl=0)
-    for nd in (B,C_):
-        c.L(nd, nd+'v', p['Ls'], Q=p['QLs'])
-        c.VAR(nd+'v','0', c_smv1234(v) if p.get('cfun') is None else p['cfun'](v))
+    for nd,k in ((B,'B'),(C_,'C')):
+        c.L(nd, nd+'v', p['Ls']*m('Ls'+k), Q=p['QLs'])
+        cv = c_smv1234(v) if p.get('cfun') is None else p['cfun'](v)
+        c.VAR(nd+'v','0', cv*m('Var'+k))
         c.C(nd+'v','0',p.get('Cvpar',0.3e-12),esr=1e-3,esl=0)
     c.R(D,'0',10e3)  # bias resistor (AC grounded far end)
     return A, D

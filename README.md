@@ -47,7 +47,7 @@ Python の節点解析（`sim/rtps.py`）。SMV1234 は データシートの C�
 | | LOW | MID | HIGH |
 |---|---|---|---|
 | 2段の位相可変幅（帯域内最小） | 406° | 383° | 380° |
-| 部品公差モンテカルロ（L±5%, C±2%, バラクタ±8%）最小 | 387° | 356° | 365° |
+| 部品公差モンテカルロ（部品ごとに独立に L±5%, C±2%, バラクタ±8%、40回）最小 | 393° | 364° | 373° |
 | 挿入損失 | 2.3–7.4 dB | 2.1–7.0 dB | 2.2–4.9 dB |
 | S11 最悪値 | −5.4 dB | −5.5 dB | −7.3 dB |
 | 360° に必要なバイアス | 4.3–6.8 V | 4.3–8.5 V | 6.8–10 V |
@@ -55,7 +55,7 @@ Python の節点解析（`sim/rtps.py`）。SMV1234 は データシートの C�
 ![LOW](sim/sim_LOW.png)
 
 * 損失のピーク（帯域端で 7dB 程度）は、バラクタ＋Ls が直列共振して Rs で吸収される状態で出ます。LO 経路でミキサを飽和駆動するなら許容範囲ですが、**位相だけでなく振幅もバイアス依存で変わる**ので、キャリブレーション（バイアス→位相/振幅の LUT）が前提です
-* MID のモンテカルロ最悪 356° は「ほぼ 360°」。足りない場合は Ls を 18nH に上げる（S11 は少し悪化）
+* MID はモンテカルロ最悪 364° で余裕が小さめ。足りない場合は Ls を 18nH に上げる（S11 は少し悪化）
 
 ## 部品について
 
@@ -68,8 +68,9 @@ Python の節点解析（`sim/rtps.py`）。SMV1234 は データシートの C�
 ## 検証状況
 
 * 回路図ネットリスト（kicad-cli で書き出し）と PCB のパッド接続を突き合わせ、**完全一致**
-* KiCad 7 の DRC: 配線・クリアランス・未接続エラー **0**。残りは エッジ SMA の基板端クリアランス（コネクタ仕様どおり）、ライブラリ照合、シルク重なりのみ（[docs/drc_report_kicad7.txt](docs/drc_report_kicad7.txt)）
-* ファイルは KiCad 7 形式で生成しています。**KiCad 9 で開くと自動変換されます**。開いた後に ERC / DRC とゾーン再充填（B キー）をお願いします。シルクのリファレンス位置は手で整えると見やすくなります
+* KiCad 10.0.3 の DRC（ゾーン再充填込み）: 未接続 **0**。残りは エッジ SMA の基板端クリアランス 10件（コネクタ仕様どおり）とシルク重なり 10件のみ。生成時の KiCad 7 の DRC レポートは [docs/drc_report_kicad7.txt](docs/drc_report_kicad7.txt)
+* KiCad 10 の ERC: ライブラリ照合の警告、J1/J2 の SMA フットプリントが KiCad 10 のライブラリに見つからない件、U1 電源ピンの PWR_FLAG なし。回路図⇔PCB の照合差分（ネット名の `/` 有無、MPN 欄）は「回路図から PCB を更新」で解消見込み
+* **ファイルは KiCad 10 形式です（KiCad 10.0 以降が必要。KiCad 9 以前では開けません）。** シルクのリファレンス位置は手で整えると見やすくなります
 
 ## 再生成
 
@@ -77,7 +78,7 @@ Python の節点解析（`sim/rtps.py`）。SMV1234 は データシートの C�
 
 ```
 python3 tools/build_sch.py UHF_Varactor_Phase_Shifter.kicad_sch /tmp/symuuid.json
-python3 tools/build_pcb.py UHF_Varactor_Phase_Shifter.kicad_pcb /tmp/symuuid.json   # KiCad 7 の pcbnew Python が必要
+python3 tools/build_pcb.py UHF_Varactor_Phase_Shifter.kicad_pcb /tmp/symuuid.json   # KiCad 7 の pcbnew Python が必要（出力は KiCad 7 形式。生成後に KiCad 10 で開いて保存すると変換される）
 python3 tools/finalize.py UHF_Varactor_Phase_Shifter.kicad_pcb                       # スタックアップ書き込み
 ```
 

@@ -18,11 +18,16 @@ for name,v in VAR.items():
     vneed=[]
     for k in range(len(fs)):
         a=abs(ph[:,k]); idx=np.where(a>=360)[0]; vneed.append(float(V[idx[0]]) if len(idx) else None)
-    # tolerance Monte-Carlo (L +/-5%, C +/-2%, varactor C +/-8%)
+    # tolerance Monte-Carlo: every physical part drawn independently
+    # (L +/-5%, C +/-2%, each varactor +/-8%), both stages, 40 trials
     rng_mc=[]; rs=np.random.default_rng(1)
     for _ in range(40):
-        q=dict(p); q["L35"]*=1+rs.uniform(-.05,.05); q["L50"]*=1+rs.uniform(-.05,.05); q["Csh"]*=1+rs.uniform(-.02,.02); q["Ls"]*=1+rs.uniform(-.05,.05)
-        cf=1+rs.uniform(-.08,.08); q["cfun"]=lambda x,cf=cf: rtps.c_smv1234(x)*cf
+        tol={}
+        for st in ("s1","s2"):
+            for k in ("L35AB","L35CD","L50AD","L50BC","LsB","LsC"): tol[st+k]=1+rs.uniform(-.05,.05)
+            for k in ("CshA","CshB","CshC","CshD"): tol[st+k]=1+rs.uniform(-.02,.02)
+            for k in ("VarB","VarC"): tol[st+k]=1+rs.uniform(-.08,.08)
+        q=dict(p,tol=tol)
         SS=np.array([rtps.two_stage(x,x,q).s(fs[[0,4,8]]) for x in V[::4]])
         pp=np.degrees(np.unwrap(np.angle(SS[:,:,1,0]),axis=0)); rng_mc.append((pp.max(0)-pp.min(0)).min())
     summary[name]=dict(band_MHz=[fa/1e6,fb/1e6],range_2stage_deg_min=round(float(rng.min()),1),range_1stage_deg_min=round(float(r1.min()),1),
