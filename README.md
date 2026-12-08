@@ -77,12 +77,13 @@ Python の節点解析（`sim/rtps.py`）。SMV1234 は データシートの C�
 `tools/design.py` が部品・ネット・配置の唯一の定義です。定数を変えたら
 
 ```
-python3 tools/build_sch.py UHF_Varactor_Phase_Shifter.kicad_sch /tmp/symuuid.json
-python3 tools/build_pcb.py UHF_Varactor_Phase_Shifter.kicad_pcb /tmp/symuuid.json   # KiCad 7 の pcbnew Python が必要（出力は KiCad 7 形式。生成後に KiCad 10 で開いて保存すると変換される）
-python3 tools/finalize.py UHF_Varactor_Phase_Shifter.kicad_pcb                       # スタックアップ書き込み
+cd tools
+python3 build_sch.py ../UHF_Varactor_Phase_Shifter.kicad_sch symuuid.json cf1dcf0c-969f-4e0c-9881-e3a1cd5bea9a UHF_Varactor_Phase_Shifter
+python3 build_pcb.py ../UHF_Varactor_Phase_Shifter.kicad_pcb symuuid.json   # KiCad 7 の pcbnew Python が必要（出力は KiCad 7 形式。生成後に KiCad 10 で開いて保存すると変換される）
+python3 finalize.py ../UHF_Varactor_Phase_Shifter.kicad_pcb                      # スタックアップ書き込み
 ```
 
-（ただし KiCad 上で手修正した後は、生成し直さず KiCad で直接編集してください）
+（`symuuid.json` はシンボルの UUID 表で、回路図と基板のリンクを保つために使います。KiCad 上で手修正した後は、生成し直さず KiCad で直接編集してください）
 
 ## 実機で確認すべきこと
 
